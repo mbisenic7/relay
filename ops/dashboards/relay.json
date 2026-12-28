@@ -1,0 +1,100 @@
+{
+  "uid": "relay-main",
+  "title": "Relay \u00b7 Queue health",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "Jobs by state",
+      "id": 1,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 9,
+        "w": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "relay_jobs",
+          "legendFormat": "{{state}}"
+        }
+      ]
+    },
+    {
+      "title": "Workers seen in 15 seconds",
+      "id": 2,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "h": 9,
+        "w": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "relay_workers",
+          "legendFormat": "workers"
+        }
+      ]
+    },
+    {
+      "title": "Retries since initialization",
+      "id": 3,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "h": 9,
+        "w": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "relay_retries",
+          "legendFormat": "retries"
+        }
+      ]
+    },
+    {
+      "title": "Time to first claim \u00b7 p95 (seconds)",
+      "id": 4,
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "relay-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "h": 9,
+        "w": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "relay_wait_p95_seconds",
+          "legendFormat": "p95"
+        }
+      ]
+    }
+  ]
+}

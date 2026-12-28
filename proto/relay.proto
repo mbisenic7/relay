@@ -1,0 +1,32 @@
+syntax = "proto3";
+package relay.v1;
+option go_package = "github.com/mbisenic7/relay/proto;pb";
+
+service Scheduler {
+  rpc Submit(Request) returns (Job);
+  rpc Get(Key) returns (Job);
+  rpc Cancel(Key) returns (Job);
+  rpc Claim(Worker) returns (Job);
+  rpc Renew(Lease) returns (Ack);
+  rpc Finish(Completion) returns (Ack);
+}
+message Request {
+  string id = 1;
+  string kind = 2;
+  int32 input = 3;
+  int32 priority = 4;
+  int32 max_attempts = 5;
+}
+message Key { string id = 1; }
+message Job {
+  Request request = 1;
+  string status = 2;
+  int32 attempt = 3;
+  string worker = 4;
+  string result = 5;
+  int32 lease_ms = 6;
+}
+message Worker { string name = 1; }
+message Lease { string id = 1; int32 attempt = 2; string worker = 3; }
+message Completion { Lease lease = 1; bool success = 2; string result = 3; }
+message Ack { bool accepted = 1; }

@@ -1,0 +1,30 @@
+Local Go build, gRPC coordinator and worker processes, PostgreSQL 17
+$ go vet ./... && bash tests.sh && go test -race -count=1 ./...
+?   	example.com/relay/cmd/relay	[no test files]
+=== RUN   TestLimits
+--- PASS: TestLimits (0.00s)
+=== RUN   TestPostgres
+--- PASS: TestPostgres (0.44s)
+PASS
+ok  	example.com/relay/internal/queue	0.456s
+?   	example.com/relay/proto	[no test files]
+2026/12/28 17:45:08 Relay gRPC 127.0.0.1:7000 metrics 127.0.0.1:9101
+ready
+{"request":{"id":"rescue","kind":"sleep","input":1200,"priority":99,"maxAttempts":3},"status":"queued"}
+{"request":{"id":"rescue","kind":"sleep","input":1200,"priority":99,"maxAttempts":3},"status":"running","attempt":1,"worker":"initial"}
+{"request":{"id":"rescue","kind":"sleep","input":1200,"priority":99,"maxAttempts":3},"status":"done","attempt":2,"worker":"replacement","result":"slept"}
+{"request":{"id":"unstable","kind":"flaky","input":12,"maxAttempts":3},"status":"queued"}
+{"request":{"id":"unstable","kind":"flaky","input":12,"maxAttempts":3},"status":"done","attempt":2,"worker":"replacement","result":"recovered"}
+300 validated jobs in 30.063 s, 10.0 jobs/s
+300 validated jobs in 19.797 s, 15.2 jobs/s
+relay_jobs{state="queued"} 0
+relay_jobs{state="running"} 0
+relay_jobs{state="done"} 602
+relay_jobs{state="failed"} 0
+relay_jobs{state="cancelled"} 0
+relay_workers 2
+relay_retries 2
+relay_wait_p95_seconds 2.327764
+?   	example.com/relay/cmd/relay	[no test files]
+ok  	example.com/relay/internal/queue	1.605s
+?   	example.com/relay/proto	[no test files]
