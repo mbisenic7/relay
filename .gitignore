@@ -1,0 +1,7 @@
+/relay
+*.log
+.env
+.DS_Store
+.env.*
+*.pem
+*.key
